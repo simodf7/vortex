@@ -3,14 +3,13 @@
 
 #include <stdint.h>
 #include "hal.h"
-#include "common.h"
 
 #define ERR_PERCENTAGE_ALLOWED 10 
 
 /* Abs value */ 
 static inline float abs_v(float x){
    return (x >= 0.0f) ? x : -x; 
-}; 
+}
 
 
 /* pseudo-random generator*/
@@ -88,17 +87,27 @@ static inline void print_float(float actual, float expected)
 #define print_err(actual, expected) \
     _Generic((TYPE)0, int: print_int, float: print_float)((actual), (expected))
 
-static inline void verify_result(TYPE *h_src0, TYPE *h_src1, TYPE *h_dst, uint32_t *e){ 
-  for (uint32_t i = 0; i < NUM_POINTS; ++i) {
-      TYPE ref = h_src0[i] + h_src1[i];
-      if (!compare(h_dst[i], ref)) {
-          ++(*e);
-          print_err(h_dst[i], ref);
-          hal_printf("\n");   
-      }
-  }
-}; 
+/* Max number of errors printed (outside TEST mode) */
+#define MAX_PRINTED_ERRORS 10
 
+static inline void verify_chunk(const TYPE *actual, const TYPE *expected,
+                                uint32_t n, uint32_t base_idx, uint32_t *errors)
+{
+#ifdef TEST
+    (void)base_idx;                   /* only used by the error messages */
+#endif
+    for (uint32_t i = 0; i < n; ++i) {
+        if (!compare(actual[i], expected[i])) {
+#ifndef TEST
+            if (*errors < MAX_PRINTED_ERRORS) {
+                hal_printf("[%u] ", (unsigned)(base_idx + i));
+                print_err(actual[i], expected[i]);
+            }
+#endif
+            ++(*errors);
+        }
+    }
+}
 
 
 
