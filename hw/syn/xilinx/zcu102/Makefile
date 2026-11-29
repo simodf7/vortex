@@ -177,12 +177,13 @@ run_jtag: $(BOOT_IMAGE) boot.tcl
 	$(XSCT) boot.tcl 
 	
 
-PREPROCESS ?= -P
+GEN_SRC_FLAGS ?= -P
+GEN_SRC_LIST  ?= $(CONFIG)/sources.txt
+GEN_SRC_DIR   ?= $(CONFIG)/src
 
-gen-sources: $(CONFIG)/sources.txt
-$(CONFIG)/sources.txt: $(CONFIG)/vortex_config.mk
-	$(SCRIPT_DIR)/gen_sources.sh $(CFLAGS) $(PREPROCESS) -C$(CONFIG)/src -O$(CONFIG)/sources.txt
-
+gen-sources: $(GEN_SRC_LIST)
+$(GEN_SRC_LIST): $(CONFIG)/vortex_config.mk
+	$(SCRIPT_DIR)/gen_sources.sh $(CFLAGS) $(GEN_SRC_FLAGS) -C$(GEN_SRC_DIR) -O$(GEN_SRC_LIST)
 
 BUILD_TCL := import_ip.tcl pre_opt_hook.tcl soc_bd.tcl $(GLOBAL_MEM).tcl debug.tcl vortex_subsystem_bd.tcl 
 
