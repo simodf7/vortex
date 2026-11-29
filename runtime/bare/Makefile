@@ -24,6 +24,10 @@ else
   CFLAGS += -O2
 endif
 
+ifeq ($(TEST), y)
+	CPPFLAGS += -DTEST 
+endif 
+
 VXRT_SRCS  := $(SRC_DIR)/vortex.c 
 VXDRV_SRCS := $(SRC_DIR)/vx_driver.c
 TARGET		 := libvortex_bare.a
