@@ -1,10 +1,11 @@
 #ifndef _COMMON_H_
 #define _COMMON_H_
 
-
-#ifndef NUM_POINTS
-#define NUM_POINTS 16
-#endif
+#ifdef ARG_N 
+#define NUM_POINTS ARG_N
+#else
+#define NUM_POINTS 16 
+#endif 
 
 #ifndef TYPE
 #define TYPE float

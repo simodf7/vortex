@@ -8,6 +8,9 @@ CFLAGS += -std=c11 -Wall -Wextra -pedantic -Wfatal-errors -ffreestanding
 CFLAGS += $(CONFIGS)
 CPPFLAGS += -I$(VORTEX_HOME)/runtime/include -I$(ROOT_DIR)/hw -I$(SW_COMMON_DIR) -I$(HAL_INC_DIR)
 
+# New Flag for Passing Arguments to test 
+CPPFLAGS += $(TEST_ARGS)
+
 # Debugging
 ifdef DEBUG
 	CFLAGS += -g -O0
