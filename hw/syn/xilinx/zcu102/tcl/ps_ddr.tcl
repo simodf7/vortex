@@ -28,16 +28,16 @@ connect_bd_net [get_bd_pins proc_sys_reset/peripheral_aresetn] \
 
 ### Addresses 
 
-## Vortex Address space 
+## Vortex Subsystem Address space 
 
 # Mapping a DDR high range in PS address space for Vortex Global Memory 
-assign_bd_address -offset $::env(MEM_BASE) -range $::env(MEM_SIZE) -target_address_space [get_bd_addr_spaces Vortex_top/m_axi_mem] [get_bd_addr_segs zynq_ultra_ps_e/SAXIGP2/HP0_DDR_HIGH] -force
+assign_bd_address -offset $::env(MEM_BASE) -range $::env(MEM_SIZE) -target_address_space [get_bd_addr_spaces vortex_subsystem/M_AXI_VORTEX] [get_bd_addr_segs zynq_ultra_ps_e/SAXIGP2/HP0_DDR_HIGH] -force
 
 # Excluding from Vortex Address space, all other segments referring to other ranges (DDR LOW, PCIE, QSPI) accessible from S_AXI_HP0_FPD 
-exclude_bd_addr_seg -target_address_space [get_bd_addr_spaces Vortex_top/m_axi_mem] [get_bd_addr_segs zynq_ultra_ps_e/SAXIGP2/HP0_DDR_LOW]
-exclude_bd_addr_seg -target_address_space [get_bd_addr_spaces Vortex_top/m_axi_mem] [get_bd_addr_segs zynq_ultra_ps_e/SAXIGP2/HP0_LPS_OCM]
-exclude_bd_addr_seg -target_address_space [get_bd_addr_spaces Vortex_top/m_axi_mem] [get_bd_addr_segs zynq_ultra_ps_e/SAXIGP2/HP0_PCIE_LOW]
-exclude_bd_addr_seg -target_address_space [get_bd_addr_spaces Vortex_top/m_axi_mem] [get_bd_addr_segs zynq_ultra_ps_e/SAXIGP2/HP0_QSPI]
+exclude_bd_addr_seg -target_address_space [get_bd_addr_spaces vortex_subsystem/M_AXI_VORTEX] [get_bd_addr_segs zynq_ultra_ps_e/SAXIGP2/HP0_DDR_LOW]
+exclude_bd_addr_seg -target_address_space [get_bd_addr_spaces vortex_subsystem/M_AXI_VORTEX] [get_bd_addr_segs zynq_ultra_ps_e/SAXIGP2/HP0_LPS_OCM]
+exclude_bd_addr_seg -target_address_space [get_bd_addr_spaces vortex_subsystem/M_AXI_VORTEX] [get_bd_addr_segs zynq_ultra_ps_e/SAXIGP2/HP0_PCIE_LOW]
+exclude_bd_addr_seg -target_address_space [get_bd_addr_spaces vortex_subsystem/M_AXI_VORTEX] [get_bd_addr_segs zynq_ultra_ps_e/SAXIGP2/HP0_QSPI]
   
 
 # Excluding from PS address space, ALL segments (DDR HIGH, DDR LOW, PCIE, QSPI) accessible from S_AXI_HP0_FPD -> Theorically would be possible for PS to access as Master Smartconnect through M_AXI_HPM0 to S_AXI_HP0_FPD 

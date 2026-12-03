@@ -126,10 +126,10 @@ ip_repo:
 
 host-dev: $(CONFIG)/vortex_config.mk 
 	$(MAKE) -C $(ROOT_DIR)/kernel clean
-	$(MAKE) -C $(ROOT_DIR)/kernel CONFIG_FLAGS="$(CONFIG_FLAGS)"
+	$(MAKE) -C $(ROOT_DIR)/kernel SW_CONFIGS="$(SW_CONFIGS)"
 	mkdir -p host-dev 
 	$(MAKE) -C $(ROOT_DIR)/runtime/soc clean 
-	TEST=$(TEST) $(MAKE) -C $(ROOT_DIR)/runtime/soc CONFIG_FLAGS="$(CONFIG_FLAGS)"
+	TEST=$(TEST) $(MAKE) -C $(ROOT_DIR)/runtime/soc SW_CONFIGS="$(SW_CONFIGS)"
 	cp $(ROOT_DIR)/runtime/libvortex-soc.so host-dev/libvortex-soc.so 	
 	$(MAKE) -C $(ROOT_DIR)/tests/regression/$(KERNEL) clean
 	TEST=$(TEST) $(MAKE) -C $(ROOT_DIR)/tests/regression/$(KERNEL) STARTUP_ADDR=$(STARTUP_ADDR) 

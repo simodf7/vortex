@@ -502,7 +502,7 @@ assign_bd_address -offset $::env(GPIO_ADDR) -range $::env(GPIO_SIZE) \
     [get_bd_addr_segs axi_gpio/S_AXI/Reg] -force
 
 # Mapping VX CONSOLE 
-assign_bd_address -offset $::env(DCR_ADDR) -range $::env(DCR_SIZE) \
+assign_bd_address -offset $::env(CONSOLE_ADDR) -range $::env(CONSOLE_SIZE) \
     -target_address_space [get_bd_addr_spaces vortex_subsystem/M_AXI_VORTEX] \
     [get_bd_addr_segs vortex_subsystem/S_AXI_VORTEX/Reg0] -force
 

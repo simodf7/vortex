@@ -135,7 +135,7 @@ common.append(f"-DNUM_CORES={num_cores}")
 common.append(f"-DNUM_THREADS={num_threads}") 
 common.append(f"-DNUM_WARPS={num_warps}") 
 common.append(f"-DNUM_CLUSTERS={num_cluster}") 
-common.append(f"-DNUM_SOCKETS={num_sockets}") 
+#common.append(f"-DNUM_SOCKETS={num_sockets}") 
 common.append(f"-DSTACK_LOG2_SIZE={stack_log2_size}") 
 
 rows.append("COMMON_FLAGS := " + " ".join(common))
