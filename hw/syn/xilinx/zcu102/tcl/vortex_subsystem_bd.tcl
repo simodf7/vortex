@@ -157,7 +157,7 @@ assign_bd_address -offset $DCR_OFFS -range $DCR_SIZE \
 
 ## VORTEX (M_AXI_VORTEX)
 
-assign_bd_address -offset 0 -range 32G \
+assign_bd_address -offset 0 -range 64G \
   -target_address_space [get_bd_addr_spaces Vortex_top/m_axi_mem] \
    [get_bd_addr_segs M_AXI_VORTEX/Reg] -force
 

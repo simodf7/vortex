@@ -15,8 +15,8 @@ set_property -dict [list \
 
 ### Interface connections 
 
-## AXI Smartconnect M00 -> S_AXI_HP0_FPD
-connect_bd_intf_net -intf_net smartconnect_M00_AXI [get_bd_intf_pins smartconnect/M00_AXI] [get_bd_intf_pins zynq_ultra_ps_e/S_AXI_HP0_FPD]
+## AXI Smartconnect M01 -> S_AXI_HP0_FPD
+connect_bd_intf_net -intf_net smartconnect_M01_AXI [get_bd_intf_pins smartconnect/M01_AXI] [get_bd_intf_pins zynq_ultra_ps_e/S_AXI_HP0_FPD]
 
 ### Port connections 
 ## PL clock -> S_AXI_HP0_FPD clock  
@@ -50,7 +50,7 @@ exclude_bd_addr_seg -target_address_space [get_bd_addr_spaces zynq_ultra_ps_e/Da
 
 
 ## Debug 
-
+# TODO: move this to soc_bd.tcl
 if { $::env(DEBUG_ILA) == 1 } { 
    source $script_dir/debug.tcl 
 } 

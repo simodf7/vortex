@@ -231,7 +231,5 @@ clean:
 	rm -rf .Xil vivado_*.log vivado_*.jou vivado_*.str
 	rm -rf host-dev nodriver
 
-# clean all 
-distclean: clean clean-bd
+clean-config:
 	rm -rf $(CONFIG)
-
