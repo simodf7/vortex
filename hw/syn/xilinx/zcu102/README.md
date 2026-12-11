@@ -205,13 +205,31 @@ make run_jtag KERNEL=vecadd CONFIG=bram
    (clocks, DDR, MIO);
 4. stops the A53 and prints `Ready to run an application elf`.
  
-**4. Load and run the application.** The test executable is in `bare/app.elf`.
-Open XSCT from the same directory and run:
+**4. Load and run the application with GDB.** `hw_server` also exposes a GDB
+server for the processors of the PS; port **3001** gives access to the A53
+cores. Use the AArch64 GDB
+shipped with Vitis:
  
 ```bash
-$XILINX_VITIS/bin/xsct
+source <Path_to_Vivado>/settings64.sh
+aarch64-none-elf-gdb bare/app.elf
 ```
  
+```gdb
+(gdb) target extended-remote <hw_server_host>:3001
+(gdb) load
+(gdb) continue
+```
+ 
+- `load` writes the sections of `app.elf` into the memory of the PS and sets the
+  PC to its entry point;
+- `continue` starts the application.
+ 
+Being a normal GDB session, the application can also be debugged: set
+breakpoints before `continue` (e.g. `break main`), stop it with `Ctrl+C`,
+inspect variables and registers, and so on.
+ 
+*Alternative with XSCT*: 
 ```tcl
 connect -host $::env(XILINX_HW_SERVER_HOST) -port $::env(XILINX_HW_SERVER_PORT)
 targets -set -nocase -filter {name =~ "*A53*#0"}
