@@ -166,6 +166,69 @@ Vortex project of Simply-V.
 
 Available bare-metal tests: `vecadd`, `sgemm`, `sgemm2`, `conv3`, `mstress`.
 
+### Running a bare-metal test through JTAG
+ 
+This flow loads everything through JTAG, without an SD card.
+ 
+**1. Set the boot mode to JTAG.** On the ZCU102, set the switches **SW6** as
+follows and power-cycle the board:
+ 
+| Switch 1 | Switch 2 | Switch 3 | Switch 4 |
+|----------|----------|----------|----------|
+| ON       | ON       | ON       | ON       |
+ 
+**2. Open the serial terminals** on the **J83 USB-UART** connector, at 115200
+baud:
+ 
+| Device         | Output |
+|----------------|--------|
+| `/dev/ttyUSB0` | Host application on the A53 (`hal_printf`) |
+| `/dev/ttyUSB2` | Vortex Console (prints of the kernel) |
+ 
+```bash
+minicom -D /dev/ttyUSB0 -b 115200
+minicom -D /dev/ttyUSB2 -b 115200
+```
+ 
+**3. Build the test and boot the PS:**
+ 
+```bash
+make run_jtag KERNEL=vecadd CONFIG=bram
+```
+ 
+`run_jtag` builds the test and the boot files, starts `hw_server` and runs
+`tcl/boot.tcl` with XSCT, which:
+ 
+1. programs the FPGA with the bitstream;
+2. loads and starts the **PMU firmware**;
+3. resets the A53 #0, loads and runs the **FSBL**, which initializes the PS
+   (clocks, DDR, MIO);
+4. stops the A53 and prints `Ready to run an application elf`.
+ 
+**4. Load and run the application.** The test executable is in `bare/app.elf`.
+Open XSCT from the same directory and run:
+ 
+```bash
+$XILINX_VITIS/bin/xsct
+```
+ 
+```tcl
+connect -host $::env(XILINX_HW_SERVER_HOST) -port $::env(XILINX_HW_SERVER_PORT)
+targets -set -nocase -filter {name =~ "*A53*#0"}
+dow bare/app.elf
+con
+```
+ 
+The output of the test appears on `/dev/ttyUSB0`; the prints of the kernel, if
+any, on `/dev/ttyUSB2`.
+ 
+To run another test, rebuild it with `make bare KERNEL=<name>`, copy
+`tests/bare/<name>/<name>` to `bare/app.elf` and repeat step 4. The FPGA and the
+FSBL only need to be loaded again after a power cycle or when the bitstream
+changes.
+
+
+
 ### Cleaning
 
 | Target          | Description |
