@@ -13,8 +13,8 @@ CXXFLAGS += -DXLEN_$(XLEN)
 CXXFLAGS += $(CONFIGS)
 
 # from hw/syn/xilinx/zcu102
-ifdef CONFIG_FLAGS
-	CXXFLAGS += $(CONFIG_FLAGS)
+ifdef SW_CONFIGS
+	CXXFLAGS += $(SW_CONFIGS)
 endif 	
 
 ifeq ($(TEST), y) 
